@@ -19,6 +19,9 @@ SELECT pgivm.create_immv('mv_in_update', 'UPDATE t SET i = 10');
 SELECT pgivm.create_immv('mv_in_delete', 'DELETE FROM t');
 SELECT pgivm.create_immv('mv_in_drop', 'DROP TABLE t');
 
+-- empty view definition
+SELECT pgivm.create_immv('empty_view', '');
+
 DROP TABLE t;
 
 DROP TABLE mv;

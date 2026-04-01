@@ -188,6 +188,11 @@ create_immv(PG_FUNCTION_ARGS)
 	CreateTableAsStmt *ctas;
 	StringInfoData command_buf;
 
+	if (strlen(sql) == 0)
+		ereport(ERROR,
+				(errcode(ERRCODE_INVALID_PARAMETER_VALUE),
+				 errmsg("view definition must not be empty")));
+
 	parseNameAndColumns(relname, &names, &colNames);
 
 	initStringInfo(&command_buf);

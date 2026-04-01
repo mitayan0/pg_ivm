@@ -42,6 +42,9 @@ SELECT pgivm.create_immv('mv_in_delete', 'DELETE FROM t');
 ERROR:  view definition must specify SELECT statement
 SELECT pgivm.create_immv('mv_in_drop', 'DROP TABLE t');
 ERROR:  view definition must specify SELECT statement
+-- empty view definition
+SELECT pgivm.create_immv('empty_view', '');
+ERROR:  view definition must not be empty
 DROP TABLE t;
 ERROR:  cannot drop table t because other objects depend on it
 DETAIL:  table mv depends on table t

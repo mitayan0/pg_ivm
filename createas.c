@@ -1581,7 +1581,9 @@ CreateIndexOnIMMV(Query *query, Relation matviewRel)
 	 */
 
 	/* XXX: nulls_not_distinct is available in PG15 or later */
-	//index->nulls_not_distinct = true;
+#if defined(PG_VERSION_NUM) && (PG_VERSION_NUM >= 150000)
+	index->nulls_not_distinct = true;
+#endif
 
 	index->unique = true;
 	index->primary = false;
